@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Islam dan Sains – Harmoni antara Wahyu dan Akal</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --gold-dim: #8a6a20;
+    --teal: #1d9e75;
+    --teal-light: #5dcaa5;
+    --teal-dark: #085041;
+    --purple: #534ab7;
+    --purple-light: #afa9ec;
+    --bg-dark: #0c1220;
+    --bg-mid: #111827;
+    --bg-card: rgba(255,255,255,0.05);
+    --border: rgba(201,168,76,0.25);
+    --text-primary: #f0ece0;
+    --text-muted: #9ca3af;
+    --radius: 12px;
+    --transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    --reveal-delay: 0.15s;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+  /* ─── SCROLL PROGRESS BAR ─── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--gold), var(--teal-light));
+    z-index: 999; transition: width 0.1s;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 3px; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.8rem 2.5rem;
+    background: rgba(12,18,32,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    transition: background 0.3s;
+  }
+  nav .logo {
+    font-size: 1rem; font-weight: 600;
+    color: var(--gold); letter-spacing: 0.05em;
+  }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav a {
+    text-decoration: none; font-size: 0.85rem; color: var(--text-muted);
+    transition: color 0.2s; position: relative; padding-bottom: 2px;
+  }
+  nav a::after {
+    content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+    background: var(--gold); transition: width 0.3s;
+  }
+  nav a:hover { color: var(--gold); }
+  nav a:hover::after { width: 100%; }
+
+  /* ─── SECTION COMMON ─── */
+  section { position: relative; overflow: hidden; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 5rem;
+    background: var(--bg-dark);
+  }
+
+  .stars-canvas {
+    position: absolute; inset: 0; z-index: 0;
+  }
+
+  .geo-bg {
+    position: absolute; inset: 0; z-index: 1;
+    opacity: 0.07;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cpolygon points='100,10 190,55 190,145 100,190 10,145 10,55' fill='none' stroke='%23c9a84c' stroke-width='1'/%3E%3Cpolygon points='100,30 170,67.5 170,132.5 100,170 30,132.5 30,67.5' fill='none' stroke='%23c9a84c' stroke-width='0.5'/%3E%3Cline x1='100' y1='10' x2='100' y2='190' stroke='%23c9a84c' stroke-width='0.3'/%3E%3Cline x1='10' y1='55' x2='190' y2='145' stroke='%23c9a84c' stroke-width='0.3'/%3E%3Cline x1='190' y1='55' x2='10' y2='145' stroke='%23c9a84c' stroke-width='0.3'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 860px; }
+
+  .bismillah {
+    font-size: 1.8rem; color: var(--gold); letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    font-family: 'Segoe UI', serif;
+    opacity: 0; transform: translateY(-20px);
+    animation: fadeUp 0.9s 0.2s forwards;
+  }
+
+  h1.hero-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700; line-height: 1.2;
+    color: var(--text-primary);
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+  h1.hero-title span { color: var(--gold); }
+
+  .hero-sub {
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: var(--text-muted); max-width: 680px;
+    margin: 1.2rem auto 0;
+    font-style: italic;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .hero-divider {
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.8rem auto;
+    opacity: 0; animation: fadeIn 0.9s 0.8s forwards;
+  }
+
+  .hero-text {
+    font-size: 1rem; color: var(--text-muted); max-width: 620px;
+    margin: 0 auto 2.5rem;
+    opacity: 0; animation: fadeUp 0.9s 1s forwards;
+  }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 2rem; border-radius: 30px;
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold); font-size: 0.9rem;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.3s;
+    opacity: 0; animation: fadeUp 0.9s 1.2s forwards;
+  }
+  .hero-cta:hover { background: var(--gold); color: var(--bg-dark); }
+  .hero-cta svg { transition: transform 0.3s; }
+  .hero-cta:hover svg { transform: translateY(4px); }
+
+  /* ─── SCROLL INDICATOR ─── */
+  .scroll-indicator {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: var(--text-muted); font-size: 0.75rem; z-index: 2;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ─── SECTION HEADING ─── */
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 700; color: var(--text-primary);
+    line-height: 1.3; margin-bottom: 1rem;
+  }
+  .section-desc {
+    font-size: 1rem; color: var(--text-muted);
+    max-width: 580px;
+  }
+
+  /* ─── LAYER 2: DUA AYAT ─── */
+  #dua-ayat {
+    padding: 7rem 2rem;
+    background: var(--bg-mid);
+  }
+  .dua-ayat-header { text-align: center; margin-bottom: 4rem; }
+  .dua-ayat-header .section-desc { margin: 0 auto; }
+
+  .cols {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2rem; max-width: 1100px; margin: 0 auto;
+  }
+
+  .ayat-card {
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem;
+    border: 0.5px solid var(--border);
+    position: relative; overflow: hidden;
+    transition: transform 0.35s, box-shadow 0.35s;
+  }
+  .ayat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .ayat-card.left {
+    background: linear-gradient(135deg, rgba(83,74,183,0.15) 0%, rgba(12,18,32,0.6) 100%);
+    border-color: rgba(175,169,236,0.3);
+  }
+  .ayat-card.right {
+    background: linear-gradient(135deg, rgba(29,158,117,0.15) 0%, rgba(12,18,32,0.6) 100%);
+    border-color: rgba(93,202,165,0.3);
+  }
+
+  .ayat-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.5rem;
+  }
+  .left .ayat-icon { background: rgba(83,74,183,0.25); }
+  .right .ayat-icon { background: rgba(29,158,117,0.25); }
+
+  .ayat-tag {
+    display: inline-block; font-size: 0.7rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 3px 12px; border-radius: 20px; margin-bottom: 1rem;
+  }
+  .left .ayat-tag { background: rgba(83,74,183,0.2); color: var(--purple-light); }
+  .right .ayat-tag { background: rgba(29,158,117,0.2); color: var(--teal-light); }
+
+  .ayat-card h3 {
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--text-primary); margin-bottom: 1rem;
+  }
+  .ayat-card p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+  blockquote {
+    border-left: 3px solid;
+    padding: 0.8rem 1rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem; font-style: italic;
+  }
+  .left blockquote { border-color: var(--purple-light); background: rgba(83,74,183,0.12); color: var(--purple-light); }
+  .right blockquote { border-color: var(--teal-light); background: rgba(29,158,117,0.12); color: var(--teal-light); }
+
+  .connector {
+    display: flex; align-items: center; justify-content: center;
+    position: relative; margin: 2rem auto 0;
+    max-width: 1100px;
+  }
+  .connector-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .connector-center {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--bg-dark); border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 1rem; font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ─── LAYER 3: ULUL ALBAB ─── */
+  #ulul-albab {
+    padding: 7rem 2rem;
+    background: var(--bg-dark);
+    text-align: center;
+  }
+
+  .ulul-header { margin-bottom: 4rem; }
+  .ulul-header .section-desc { margin: 0 auto; }
+
+  .ayat-highlight {
+    max-width: 700px; margin: 0 auto 4rem;
+    padding: 2rem 2.5rem;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(29,158,117,0.08));
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .ayat-highlight::before {
+    content: '❝'; position: absolute; top: -0.6rem; left: 1.5rem;
+    font-size: 2.5rem; color: var(--gold); opacity: 0.4; line-height: 1;
+  }
+  .ayat-highlight p { font-size: 1.05rem; color: var(--text-primary); font-style: italic; }
+  .ayat-highlight cite { display: block; margin-top: 0.5rem; font-size: 0.85rem; color: var(--gold); }
+
+  .cards-trio {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; max-width: 1000px; margin: 0 auto 3rem;
+  }
+
+  .trio-card {
+    padding: 2rem 1.5rem;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+    background: var(--bg-card);
+    text-align: left;
+    transition: transform 0.35s, border-color 0.35s;
+  }
+  .trio-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+
+  .trio-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(201,168,76,0.15); border: 1px solid var(--gold);
+    color: var(--gold); font-size: 0.85rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .trio-card h4 { font-size: 1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.5rem; }
+  .trio-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+  .closing-verse {
+    max-width: 600px; margin: 0 auto;
+    padding: 1.5rem 2rem;
+    border-radius: var(--radius);
+    background: rgba(29,158,117,0.08);
+    border: 0.5px solid rgba(93,202,165,0.3);
+  }
+  .closing-verse p { font-size: 1rem; color: var(--teal-light); font-style: italic; }
+
+  /* ─── LAYER 4: ETIKA TEKNOLOGI ─── */
+  #etika-teknologi {
+    padding: 7rem 2rem;
+    background: var(--bg-mid);
+  }
+
+  .etika-inner { max-width: 1100px; margin: 0 auto; }
+  .etika-header { margin-bottom: 4rem; }
+
+  .etika-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 3rem; align-items: start;
+  }
+
+  .etika-text p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+  .etika-pills { display: flex; flex-direction: column; gap: 1rem; }
+
+  .pill {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .pill:hover { border-color: var(--gold); background: rgba(201,168,76,0.07); }
+
+  .pill-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 8px; display: flex; align-items: center;
+    justify-content: center; font-size: 1.2rem;
+  }
+  .pill-icon.maslahat { background: rgba(29,158,117,0.2); }
+  .pill-icon.mafsadah { background: rgba(201,168,76,0.2); }
+
+  .pill-text strong { display: block; font-size: 0.9rem; color: var(--text-primary); margin-bottom: 0.3rem; }
+  .pill-text span { font-size: 0.85rem; color: var(--text-muted); }
+
+  .tech-icons-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .tech-icon-grid-link {
+    display: contents;
+  }
+
+  .tech-icon-card {
+    aspect-ratio: 1;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+    background: var(--bg-card);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.75rem; color: var(--text-muted);
+    transition: transform 0.28s, border-color 0.28s, box-shadow 0.28s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+  .tech-icon-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    border-color: var(--teal-light);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  }
+  .tech-icon-card .emoji { font-size: 1.9rem; }
+  .tech-icon-card .emoji { font-size: 1.8rem; }
+
+  /* ─── LAYER 5: FOOTER ─── */
+  #footer {
+    padding: 6rem 2rem 3rem;
+    background: #070c18;
+    border-top: 0.5px solid var(--border);
+    text-align: center;
+  }
+
+  .footer-star {
+    color: var(--gold); font-size: 2rem; margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .footer-kesimpulan {
+    max-width: 720px; margin: 0 auto 3rem;
+    font-size: 1rem; color: var(--text-muted); line-height: 1.8;
+  }
+  .footer-kesimpulan span { color: var(--gold); }
+
+  .footer-divider {
+    width: 60px; height: 1px;
+    background: var(--gold-dim); margin: 2rem auto;
+  }
+
+  .identity-box {
+    display: inline-block;
+    padding: 1.5rem 3rem;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    margin-bottom: 3rem;
+  }
+  .identity-box p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+  .identity-box strong { font-size: 1rem; color: var(--text-primary); }
+
+  .footer-social {
+    display: flex; gap: 0.5rem; align-items: center;
+  }
+  .footer-social a {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    color: var(--text-primary);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .footer-social a svg { width: 16px; height: 16px; }
+  .footer-social a:hover {
+    background: rgba(201,168,76,0.12); color: var(--gold);
+    border-color: rgba(201,168,76,0.25);
+  }
+
+  .footer-bottom {
+    width: 100%; text-align: center;
+    font-size: 0.8rem; color: #E8E8E8;
+    border-top: 0.5px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem; margin-top: 1.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity var(--transition) var(--reveal-delay), transform var(--transition) var(--reveal-delay);
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0; transform: translateX(-40px);
+    transition: opacity var(--transition) var(--reveal-delay), transform var(--transition) var(--reveal-delay);
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0; transform: translateX(40px);
+    transition: opacity var(--transition) var(--reveal-delay), transform var(--transition) var(--reveal-delay);
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+  .delay-5 { transition-delay: 0.5s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .cols { grid-template-columns: 1fr; }
+    .etika-grid { grid-template-columns: 1fr; }
+    .tech-icons-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">☪ Islam & Sains</div>
+  <ul>
+    <li><a href="#hero">Beranda</a></li>
+    <li><a href="#dua-ayat">Dua Ayat</a></li>
+    <li><a href="#ulul-albab">Ulul Albab</a></li>
+    <li><a href="#etika-teknologi">Etika</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════
+     LAYER 1 — HERO
+══════════════════════════════════════ -->
+<section id="hero">
+  <canvas class="stars-canvas" id="starsCanvas"></canvas>
+  <div class="geo-bg"></div>
+
+  <div class="hero-content">
+    <div class="bismillah">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم</div>
+
+    <h1 class="hero-title">
+      Islam dan Sains:<br>
+      <span>Harmoni antara Wahyu dan Akal</span>
+    </h1>
+
+    <p class="hero-sub">
+      Mengapa agama dan ilmu pengetahuan bukanlah dua kutub yang saling berlawanan,
+      melainkan sayap yang menerbangkan peradaban.
+    </p>
+
+    <div class="hero-divider"></div>
+
+    <p class="hero-text">
+      Dalam banyak pandangan sekuler, agama dan sains sering dibenturkan.
+      Namun, Islam menempatkan keduanya dalam satu tarikan napas.
+      Alam semesta adalah laboratorium, dan wahyu adalah kompasnya.
+    </p>
+
+    <a href="#dua-ayat" class="hero-cta">
+      Jelajahi
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     LAYER 2 — DUA AYAT
+══════════════════════════════════════ -->
+<section id="dua-ayat">
+  <div class="dua-ayat-header reveal">
+    <p class="section-label">Fondasi Konsep</p>
+    <h2 class="section-title">Dua Sumber Kebenaran Allah</h2>
+    <p class="section-desc">
+      Islam mengenal dua jenis "ayat" — tanda kebesaran Allah yang
+      saling melengkapi dan tidak saling meniadakan.
+    </p>
+  </div>
+
+  <div class="cols">
+    <!-- KIRI -->
+    <div class="ayat-card left reveal-left">
+      <div class="ayat-icon">📖</div>
+      <span class="ayat-tag">Ayat Qauliyah</span>
+      <h3>Wahyu — Al-Qur'an & Sunnah</h3>
+      <p>
+        Ayat-ayat yang difirmankan oleh Allah SWT, tertulis di dalam
+        Al-Qur'an dan Sunnah. Berfungsi sebagai landasan moral,
+        panduan hidup, dan kebenaran mutlak yang tak terbantahkan.
+      </p>
+      <blockquote>
+        "Ini adalah Kitab yang tidak ada keraguan padanya, petunjuk bagi
+        mereka yang bertakwa."
+        <br><strong style="font-style:normal; font-size:0.8rem; opacity:0.8;">(QS. Al-Baqarah: 2)</strong>
+      </blockquote>
+    </div>
+
+    <!-- KANAN -->
+    <div class="ayat-card right reveal-right delay-1">
+      <div class="ayat-icon">🔭</div>
+      <span class="ayat-tag">Ayat Kauniyah</span>
+      <h3>Sains & Akal — Alam Semesta</h3>
+      <p>
+        Ayat-ayat Allah yang tidak tertulis, terhampar di alam semesta:
+        fisika, biologi, astronomi, teknologi. Menuntut akal manusia
+        untuk meneliti, merenung (tafakkur), dan memanfaatkannya.
+      </p>
+      <blockquote>
+        "Tidakkah kamu berpikir?" — Perintah tafakkur yang berulang
+        dalam Al-Qur'an: <em>Afala Ta'qilun</em>
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="connector reveal">
+    <div class="connector-line"></div>
+    <div class="connector-center">+</div>
+    <div class="connector-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     LAYER 3 — ULUL ALBAB
+══════════════════════════════════════ -->
+<section id="ulul-albab">
+  <div class="ulul-header reveal">
+    <p class="section-label">Puncak Keharmonisan</p>
+    <h2 class="section-title">Karakteristik Ulul Albab</h2>
+    <p class="section-desc">
+      Generasi pemikir yang menyatukan spiritualitas dan intelektualitas —
+      disebutkan langsung dalam Surat Ali 'Imran ayat 190–191.
+    </p>
+  </div>
+
+  <div class="ayat-highlight reveal">
+    <p>
+      "Sesungguhnya dalam penciptaan langit dan bumi, dan silih bergantinya
+      malam dan siang, terdapat tanda-tanda bagi orang-orang yang berakal —
+      yaitu orang-orang yang mengingat Allah sambil berdiri, duduk, atau
+      berbaring, dan mereka memikirkan tentang penciptaan langit dan bumi."
+    </p>
+    <cite>QS. Ali 'Imran: 190–191</cite>
+  </div>
+
+  <div class="cards-trio">
+    <div class="trio-card reveal delay-1">
+      <div class="trio-num">01</div>
+      <h4>🤲 Dzikir — Dimensi Spiritual</h4>
+      <p>
+        Senantiasa mengingat Allah dalam setiap kondisi: berdiri, duduk,
+        maupun berbaring. Spiritualitas menjadi fondasi segala aktivitas,
+        termasuk aktivitas ilmiah.
+      </p>
+    </div>
+
+    <div class="trio-card reveal delay-2">
+      <div class="trio-num">02</div>
+      <h4>🔬 Pikir — Dimensi Saintifik</h4>
+      <p>
+        Memikirkan penciptaan langit dan bumi. Riset, observasi, dan
+        analisis fenomena alam adalah bentuk ibadah bagi Ulul Albab.
+        Sains adalah tafakkur yang tersistematis.
+      </p>
+    </div>
+
+    <div class="trio-card reveal delay-3">
+      <div class="trio-num">03</div>
+      <h4>✨ Integrasi — Kesadaran Ilahi</h4>
+      <p>
+        Hasil dari dzikir dan pikir adalah kesadaran mendalam:
+        tidak ada yang sia-sia dalam ciptaan Allah. Ilmu semakin
+        mendekatkan kepada Sang Pencipta.
+      </p>
+    </div>
+  </div>
+
+  <div class="closing-verse reveal">
+    <p>
+      "Ya Tuhan kami, tiadalah Engkau menciptakan ini dengan sia-sia.
+      Maha Suci Engkau, peliharalah kami dari siksa neraka."
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     LAYER 4 — ETIKA TEKNOLOGI
+══════════════════════════════════════ -->
+<section id="etika-teknologi">
+  <div class="etika-inner">
+    <div class="etika-header reveal">
+      <p class="section-label">Relevansi Modern</p>
+      <h2 class="section-title">Panduan Wahyu untuk Teknologi Modern</h2>
+      <p class="section-desc">
+        Kemajuan sains tanpa etika dapat membawa kehancuran.
+        Islam memberikan kerangka moral yang komprehensif.
+      </p>
+    </div>
+
+    <div class="etika-grid">
+      <div class="etika-text reveal-left">
+        <p>
+          Senjata biologis, eksploitasi data privasi, kecerdasan buatan tanpa
+          batas moral — semua ini adalah contoh nyata sains yang kehilangan
+          kompasnya.
+        </p>
+        <p>
+          Islam tidak anti-teknologi. Sebaliknya, Islam menyambut setiap
+          inovasi selama memenuhi dua prinsip utama:
+        </p>
+
+        <div class="etika-pills">
+          <div class="pill">
+            <div class="pill-icon maslahat">✅</div>
+            <div class="pill-text">
+              <strong>Maslahat — Kebaikan Bersama</strong>
+              <span>Inovasi teknologi harus bertujuan memudahkan hidup manusia dan memberikan manfaat yang nyata bagi umat.</span>
+            </div>
+          </div>
+          <div class="pill">
+            <div class="pill-icon mafsadah">🛡</div>
+            <div class="pill-text">
+              <strong>Mencegah Mafsadah</strong>
+              <span>Melarang penggunaan ilmu untuk merusak bumi, menipu, merugikan orang lain, atau menghancurkan tatanan sosial.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tech-icons-grid reveal-right">
+        <a class="tech-icon-card" href="ai-etis.html" title="AI Etis">
+          <span class="emoji">🧑‍💻</span>
+          <span>AI Etis</span>
+        </a>
+        <a class="tech-icon-card" href="privasi-data.html" title="Privasi Data">
+          <span class="emoji">🛡️</span>
+          <span>Privasi Data</span>
+        </a>
+        <a class="tech-icon-card" href="bioteknologi.html" title="Bioteknologi">
+          <span class="emoji">🧑‍🔬</span>
+          <span>Bioteknologi</span>
+        </a>
+        <a class="tech-icon-card" href="siber-internet.html" title="Siber & Internet">
+          <span class="emoji">🛠️</span>
+          <span>Siber & Internet</span>
+        </a>
+        <a class="tech-icon-card" href="teknologi-medis.html" title="Teknologi Medis">
+          <span class="emoji">👩‍⚕️</span>
+          <span>Teknologi Medis</span>
+        </a>
+        <a class="tech-icon-card" href="energi-hijau.html" title="Energi Hijau">
+          <span class="emoji">🧑‍🌾</span>
+          <span>Energi Hijau</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     LAYER 5 — FOOTER
+══════════════════════════════════════ -->
+<footer id="footer">
+  <span class="footer-star reveal">☪</span>
+
+  <p class="footer-kesimpulan reveal">
+    <span>Wahyu menjaga akal agar tidak arogan dan tersesat</span>,
+    sementara akal membuktikan kebesaran wahyu melalui penemuan empiris.
+    Sebagai pelajar di era digital, tugas kita adalah
+    <span>menguasai teknologi sekaligus memegang teguh nilai-nilai ketuhanan</span>.
+    Inilah harmoni sejati antara Islam dan Sains.
+  </p>
+
+  <div class="footer-divider"></div>
+
+  <div class="identity-box reveal">
+    <p>Proyek Akhir Pendidikan Agama Islam</p>
+    <strong>Disusun oleh Sabrosa Noval R — Kelas C / Pendidikan Teknik Informatika dan Komputer</strong>
+  </div>
+
+  <div class="footer-bottom">
+    <span>&copy; 2026 · Islam dan Sains · Pendidikan Agama Islam</span>
+    <div class="footer-social reveal">
+      <a href="https://instagram.com/sabronr" target="_blank" rel="noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <path d="M16 11.37a4 4 0 1 1-4.98-3.95" />
+          <path d="M17.5 6.5h.01" />
+        </svg>
+      </a>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sabrosanov06@gmail.com" target="_blank" rel="noreferrer" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 8.5l9 6 9-6" />
+          <path d="M21 8.5v8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8.5" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+/* ─── STARS CANVAS ─── */
+const canvas = document.getElementById('starsCanvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function initStars() {
+  stars = [];
+  const count = Math.floor((canvas.width * canvas.height) / 4000);
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.2,
+      o: Math.random(),
+      speed: Math.random() * 0.3 + 0.05,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+function drawStars(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    const opacity = 0.3 + 0.5 * Math.sin(s.phase + t * s.speed * 0.001);
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 248, 220, ${opacity})`;
+    ctx.fill();
+  });
+}
+
+let animId;
+function animateStars(t) {
+  drawStars(t);
+  animId = requestAnimationFrame(animateStars);
+}
+
+window.addEventListener('resize', () => { resize(); initStars(); });
+resize(); initStars(); animateStars(0);
+
+/* Stop animating stars when hero scrolled away (performance) */
+const heroEl = document.getElementById('hero');
+const starObs = new IntersectionObserver(entries => {
+  if (!entries[0].isIntersecting) {
+    cancelAnimationFrame(animId);
+  } else {
+    animateStars(0);
+  }
+}, { threshold: 0 });
+starObs.observe(heroEl);
+
+/* ─── SCROLL PROGRESS BAR ─── */
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.body.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+/* ─── INTERSECTION OBSERVER (scroll reveal) ─── */
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    } else {
+      e.target.classList.remove('visible');
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObs.observe(el));
+
+/* ─── ACTIVE NAV HIGHLIGHT ─── */
+const sections = document.querySelectorAll('section[id], footer[id]');
+const navLinks = document.querySelectorAll('nav a');
+const activeObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + e.target.id
+          ? 'var(--gold)' : '';
+      });
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => activeObs.observe(s));
+</script>
+</body>
+</html>

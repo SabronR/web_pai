@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bioteknologi: Etika & Batasan dalam Islam</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      color: #e2e8f0;
+      background: #040d21;
+      --bg-dark: #020617;
+      --bg-surface: #07172f;
+      --bg-card: #0f172a;
+      --border: rgba(148,163,184,.12);
+      --text-primary: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+    }
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{margin:0;font-family:Segoe UI,system-ui,Arial,sans-serif;min-height:100vh;background:linear-gradient(180deg,#04071a 0,#07172f 48%,#010b1d 100%);color:var(--text-primary);}
+    a{color:inherit;text-decoration:none;}
+    #progress-bar{position:fixed;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-strong));z-index:50;transition:width .2s ease;}
+    nav{position:sticky;top:0;z-index:40;background:rgba(2,6,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(148,163,184,.08);}
+    .nav-inner{max-width:1100px;margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+    .logo{font-weight:800;font-size:1.1rem;letter-spacing:.05em;color:#fff;}
+    .nav-links{display:flex;flex-wrap:wrap;gap:.75rem;}
+    .nav-links a{font-size:.95rem;color:var(--text-muted);padding:.6rem .85rem;border-radius:999px;transition:.2s;}
+    .nav-links a:hover{background:rgba(56,189,248,.12);color:var(--accent);}
+    .hero-page{max-width:950px;margin:2rem auto 1rem;padding:2rem;position:relative;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.12);border-radius:30px;backdrop-filter:blur(18px);}
+    .hero-page h1{margin:0;font-size:2.5rem;line-height:1.05;color:#f8fafc;}
+    .hero-page p{margin:.85rem 0 0;color:var(--text-muted);font-size:1.05rem;max-width:42rem;}
+    .button{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.1rem;border-radius:999px;font-weight:600;background:linear-gradient(135deg,var(--accent),var(--accent-strong));color:#031124;box-shadow:0 18px 40px rgba(2,9,30,.2);border:0;transition:transform .2s ease;}
+    .button:hover{transform:translateY(-1px);}
+    .content-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:26px;padding:2rem;margin:1.75rem auto;max-width:950px;box-shadow:0 25px 60px rgba(10,18,42,.35);}
+    .content-card h2,.content-card h3{margin-top:0;color:#e2e8f0;}
+    .content-card p,.content-card li{color:var(--text-muted);line-height:1.8;}
+    .content-card ul{padding-left:1.1rem;margin:1rem 0;}
+    .content-card li{margin:.75rem 0;}
+    .readmore{display:grid;gap:.75rem;padding-left:1.1rem;margin:.9rem 0 0;}
+    .readmore a{display:block;padding:.85rem 1rem;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.1);color:#a9c0d9;}
+    .readmore a:hover{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.22);color:#fff;}
+    footer{margin-top:2.5rem;padding:2rem 1.5rem 2.5rem;background:rgba(2,6,23,.96);border-top:1px solid rgba(148,163,184,.08);text-align:center;}
+    .footer-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:1rem;}
+    .footer-brand{font-weight:700;color:#fff;}
+    .footer-nav{display:flex;flex-wrap:wrap;gap:.75rem;}
+    .footer-nav a{color:#E8E8E8;}
+    .footer-social{display:flex;gap:.5rem;}
+    .footer-social a{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:var(--text-primary);transition:background .2s,color .2s,border-color .2s;padding:0 !important;}
+    .footer-social a svg{width:16px;height:16px;}
+    .footer-social a:hover{background:rgba(56,189,248,.12);color:var(--accent);border-color:rgba(56,189,248,.22);}
+    .section-title{font-size:1.05rem;font-weight:700;color:var(--text-primary);margin-bottom:.75rem;}
+    @media(max-width:720px){.nav-inner,.footer-inner{flex-direction:column;align-items:flex-start;} .hero-page{margin:1rem;}}
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="islam-dan-sains.html">Islam & Sains</a>
+      <div class="nav-links">
+        <a href="islam-dan-sains.html">Beranda</a>
+        <a href="islam-dan-sains.html#dua-ayat">Dua Ayat</a>
+        <a href="islam-dan-sains.html#etika-teknologi">Etika Teknologi</a>
+        <a href="islam-dan-sains.html#about">Tentang</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero-page">
+      <h1>Bioteknologi: Etika & Batasan dalam Islam</h1>
+      <p>Bioteknologi menawarkan kemampuan untuk memodifikasi organisme, memperbaiki gen, dan memanfaatkan biologi untuk kesehatan. Islam memandang kemajuan ini sebagai karunia ilmu, tetapi menuntut batasan jelas agar manusia tidak melampaui kodrat dan nilai-nilai kemanusiaan.</p>
+    </section>
+
+    <article class="content-card">
+      <h2>Prinsip Utama</h2>
+      <ul>
+        <li><strong>Hifz an-Nafs (Pemeliharaan Jiwa):</strong> Islam mengizinkan teknologi yang menyelamatkan nyawa dan mengobati penyakit. Bioteknologi untuk terapi gen atau obat baru dapat diterima ketika tujuan utamanya adalah kemaslahatan manusia.</li>
+        <li><strong>Larangan Taghyir Khalqillah (Mengubah Ciptaan secara Sia-sia):</strong> Rekayasa genetika tanpa dasar medis yang kuat, eugenika, dan kloning manusia bertentangan dengan nilai Islam. Umat harus menjaga agar inovasi tidak berubah menjadi upaya mengutak-atik ciptaan demi ambisi semata.</li>
+        <li><strong>Prinsip Maslahat dan Mafsadah:</strong> Setiap pengembangan bioteknologi harus dievaluasi berdasarkan maslahat (kebaikan) dan mafsadah (kerusakan). Jika potensi manfaatnya lebih kecil daripada risikonya bagi manusia, hewan, atau lingkungan, maka pilihan etis adalah menundanya.</li>
+      </ul>
+    </article>
+
+    <article class="content-card">
+      <h2>Kesimpulan</h2>
+      <p>Bioteknologi adalah potensi besar dalam sains modern, tetapi juga panggilan untuk bijak. Islam memberi sumber nilai agar setiap inovasi berjalan dalam koridor tanggung jawab terhadap manusia, lingkungan, dan Sang Pencipta.</p>
+    </article>
+
+    <article class="content-card">
+      <div class="section-title">Baca juga</div>
+      <ul class="readmore">
+        <li><a href="teknologi-medis.html">Teknologi Medis — Merawat Kehidupan</a></li>
+        <li><a href="ai-etis.html">AI Etis — Kecerdasan Buatan dan Tanggung Jawab</a></li>
+        <li><a href="siber-internet.html">Etika Jaringan Siber — Menjaga Kehormatan di Dunia Maya</a></li>
+        <li><a href="privasi-data.html">Privasi Data — Kebijakan & Perlindungan</a></li>
+        <li><a href="energi-hijau.html">Energi Hijau — Solusi Berkelanjutan</a></li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">Islam & Sains</div>
+      <nav class="footer-nav">
+        <a href="islam-dan-sains.html">Beranda</a>
+        <a href="islam-dan-sains.html#etika-teknologi">Etika Teknologi</a>
+        <a href="islam-dan-sains.html#about">Tentang</a>
+      </nav>
+      <div class="footer-social">
+        <a href="https://instagram.com/sabronr" target="_blank" rel="noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <path d="M16 11.37a4 4 0 1 1-4.98-3.95" />
+            <path d="M17.5 6.5h.01" />
+          </svg>
+        </a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sabrosanov06@gmail.com" target="_blank" rel="noreferrer" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 8.5l9 6 9-6" />
+            <path d="M21 8.5v8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8.5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
